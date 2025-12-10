@@ -1,6 +1,5 @@
 package org.amoseman.audiosynth.oscillators;
 
-import org.amoseman.audiosynth.Oscillator;
 import org.amoseman.audiosynth.StereoSignal;
 
 public class Square implements Oscillator {

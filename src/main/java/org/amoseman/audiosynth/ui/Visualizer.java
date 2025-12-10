@@ -1,18 +1,21 @@
-package org.amoseman.audiosynth;
+package org.amoseman.audiosynth.ui;
 
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.nio.ByteBuffer;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.amoseman.audiosynth.AudioProcessorListener;
 
 public class Visualizer extends JPanel implements AudioProcessorListener {
     private final BufferedImage buffer;
     private final JFrame frame;
     private final ExecutorService service;
-    final int height = 400;
-    final int width = 400;
+    int height = 400;
+    int width = 400;
     final int scale = 2;
     final int n;
     final int[] x;
@@ -32,6 +35,20 @@ public class Visualizer extends JPanel implements AudioProcessorListener {
         }
         this.y = new int[x.length];
         this.i = 0;
+
+        setPreferredSize(new Dimension(width, height));
+
+        // Add listener for panel resizing
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(final ComponentEvent e) {
+                super.componentResized(e);
+                height= getHeight();
+                width= getWidth();
+                frame.repaint();
+                System.out.println(String.format("h:%d, w:%d", height, width));
+            }
+        });
     }
 
     @Override
@@ -70,4 +87,5 @@ public class Visualizer extends JPanel implements AudioProcessorListener {
             }
         //});
     }
+
 }

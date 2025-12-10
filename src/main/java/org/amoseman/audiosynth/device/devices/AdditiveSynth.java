@@ -1,7 +1,7 @@
 package org.amoseman.audiosynth.device.devices;
 
 import org.amoseman.audiosynth.NoteData;
-import org.amoseman.audiosynth.Oscillator;
+import org.amoseman.audiosynth.oscillators.Oscillator;
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
 import org.amoseman.audiosynth.device.Device;
