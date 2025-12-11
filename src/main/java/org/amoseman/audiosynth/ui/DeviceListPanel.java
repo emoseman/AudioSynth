@@ -4,6 +4,7 @@ import java.awt.*;
 import javax.swing.*;
 import org.amoseman.audiosynth.device.Device;
 import org.amoseman.audiosynth.ui.device.AdditiveSynthDeviceCard;
+import org.amoseman.audiosynth.ui.device.LowPassFilterDeviceCard;
 
 public class DeviceListPanel extends JPanel {
 
@@ -23,8 +24,10 @@ public class DeviceListPanel extends JPanel {
         add(scrollPane, BorderLayout.CENTER);
 
         wrapperPanel.add(new AdditiveSynthDeviceCard());
+        wrapperPanel.add(new LowPassFilterDeviceCard());
         wrapperPanel.add(new AdditiveSynthDeviceCard());
-        wrapperPanel.add(new AdditiveSynthDeviceCard());
+        wrapperPanel.add(new LowPassFilterDeviceCard());
+        wrapperPanel.add(new LowPassFilterDeviceCard());
 
     }
 

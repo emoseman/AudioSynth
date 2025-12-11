@@ -9,7 +9,7 @@ public abstract class DeviceCard
     extends JPanel {
 
     protected final Device device;
-    private static final Dimension size = new Dimension(100, 150);
+    private static final Dimension size = new Dimension(180, 180);
 
     public DeviceCard(final Device device) {
         this.device = device;
@@ -17,16 +17,21 @@ public abstract class DeviceCard
         setPreferredSize(size);
         setMinimumSize(size);
         setBackground(Color.LIGHT_GRAY);
+        setOpaque(true);
         setVisible(true);
-        setLayout(new BorderLayout());
+        setLayout(new BorderLayout(0, 4));
 
         JLabel titleLabel = new JLabel(getTitle(), SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 16));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(4, 4, 0, 4));
         add(titleLabel, BorderLayout.NORTH);
 
+        JPanel contentContainer = new JPanel(new BorderLayout());
+        contentContainer.setOpaque(false);
         JPanel contentPanel = getContentPanel();
         contentPanel.setOpaque(false);
-        add(contentPanel, BorderLayout.CENTER);
+        contentContainer.add(contentPanel, BorderLayout.CENTER);
+        add(contentContainer, BorderLayout.CENTER);
 
         unConnect();
     }
@@ -62,7 +67,6 @@ public abstract class DeviceCard
 
     /**
      * Display name for the device card.
-     * @return
      */
     public abstract String getTitle();
 

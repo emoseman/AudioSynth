@@ -42,7 +42,7 @@ public class AudioEngine {
                 step(device.process(timeData()));
             }
             audioEngineListeners.forEach(AudioEngineListener::update);
-        }, 1000, 10, MICROSECONDS);
+        }, 1000, 50, MICROSECONDS);
     }
 
     public void addDevice(Device device) {
