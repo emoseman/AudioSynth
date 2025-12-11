@@ -3,7 +3,6 @@ package org.amoseman.audiosynth.ui;
 import java.awt.*;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import static java.util.concurrent.TimeUnit.*;
 import javax.swing.*;
 import org.amoseman.audiosynth.AudioEngine;
 import org.amoseman.audiosynth.device.devices.AdditiveSynth;
@@ -12,6 +11,9 @@ import org.amoseman.audiosynth.device.devices.Reverb;
 import org.amoseman.audiosynth.device.devices.Sequencer;
 import org.amoseman.audiosynth.oscillators.Oscillator;
 
+/**
+ * Main UI for the Audio Synthesizer application.
+ */
 public class AudioSynthUI
     extends JFrame {
 
@@ -42,11 +44,23 @@ public class AudioSynthUI
         gbc.gridy = 0;
         gbc.gridwidth = 1;
         gbc.gridheight = 1;
-        gbc.fill = GridBagConstraints.BOTH;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 0.0;
+        gbc.weighty = 0.0;
         add(new ControlPanel(), gbc);
 
+        // Device list panel
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.gridwidth = 1;
+        gbc.gridheight = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.weightx = 1.0;
+        gbc.weighty = 0.0;
+        add(new DeviceListPanel(), gbc);
+
         // AudioEngine setup
-        AudioEngine audioEngine = new AudioEngine();
+        AudioEngine audioEngine = AudioEngine.getInstance();
         audioEngine.setBeatsPerMinute(65);
 
         // Visualizer setup
@@ -54,9 +68,12 @@ public class AudioSynthUI
         audioEngine.setAudioProcessorListener(visualizer);
 
         // Visualizer panel
-        gbc.gridx = 1;
+        gbc.gridx = 0;
         gbc.gridy = 1;
-        gbc.gridwidth = 1;
+        gbc.gridwidth = 2;
+        gbc.gridheight = 1;
+        gbc.weightx = 1.0;
+        gbc.weighty = 1.0;
         gbc.fill = GridBagConstraints.BOTH;
         add(visualizer, gbc);
 
@@ -83,12 +100,17 @@ public class AudioSynthUI
                      .addNotes(audioEngine.note(34, 1.0))
                      .addNotes(audioEngine.note(37, 1.0))
                      .addNotes(audioEngine.note(38, 1.0));
+        audioEngine.addDevice(sequencer);
 
-        // Not sure if this is the best way to schedule the audio processing and visualization updates
-        // Avoiding loops to prevent blocking the UI thread
-        THREAD_POOL.scheduleAtFixedRate(() -> {
-            audioEngine.step(sequencer.process(audioEngine.timeData()));
-            visualizer.repaint();
-        }, 1000, 10, MICROSECONDS);
+        audioEngine.addAudioEngineListener(visualizer);
+
+        audioEngine.start();
+
+//        // Not sure if this is the best way to schedule the audio processing and
+//        // visualization updates, but this will help make the UI more responsive.
+//        THREAD_POOL.scheduleAtFixedRate(() -> {
+//            audioEngine.step(sequencer.process(audioEngine.timeData()));
+//            visualizer.repaint();
+//        }, 1000, 10, MICROSECONDS);
     }
 }

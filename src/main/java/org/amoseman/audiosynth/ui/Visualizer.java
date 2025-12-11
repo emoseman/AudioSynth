@@ -8,9 +8,13 @@ import java.awt.image.BufferedImage;
 import java.nio.ByteBuffer;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.amoseman.audiosynth.AudioEngineListener;
 import org.amoseman.audiosynth.AudioProcessorListener;
 
-public class Visualizer extends JPanel implements AudioProcessorListener {
+public class Visualizer
+    extends JPanel
+    implements AudioProcessorListener, AudioEngineListener {
+
     private final BufferedImage buffer;
     private final JFrame frame;
     private final ExecutorService service;
@@ -45,21 +49,33 @@ public class Visualizer extends JPanel implements AudioProcessorListener {
                 super.componentResized(e);
                 height= getHeight();
                 width= getWidth();
-                frame.repaint();
+                getParent().repaint();
+//                frame.repaint();
                 System.out.println(String.format("h:%d, w:%d", height, width));
             }
         });
     }
 
+    /**
+     * Update the visualizer display.
+     */
+    public void update() {
+        getParent().repaint();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(buffer, 0, 0, width * scale, height * scale, this);
+        Graphics2D g2d = (Graphics2D) g;
+
+        g2d.drawImage(buffer, 0, 0, width * scale, height * scale, this);
     }
 
     @Override
     public void onFull(byte[] leftSampleBuffer, byte[] rightSampleBuffer) {
         Graphics graphics = buffer.getGraphics();
+        Graphics2D g2d = (Graphics2D) graphics;
+
         //service.submit(() -> {
 
             ByteBuffer bb = ByteBuffer.wrap(leftSampleBuffer);
@@ -77,13 +93,14 @@ public class Visualizer extends JPanel implements AudioProcessorListener {
             if (i % chunks == 0) {
                 i = 0;
 
-                graphics.setColor(Color.BLACK);
-                graphics.fillRect(0, 0, width, height);
+                g2d.setColor(Color.BLACK);
+                g2d.fillRect(0, 0, width, height);
 
-                graphics.setColor(Color.WHITE);
+                g2d.setColor(Color.WHITE);
+                g2d.setStroke(new BasicStroke(1));
 
-                graphics.drawPolyline(x, y, x.length);
-                frame.repaint();
+                g2d.drawPolyline(x, y, x.length);
+                getParent().repaint();
             }
         //});
     }

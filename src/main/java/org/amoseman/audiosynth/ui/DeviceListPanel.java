@@ -2,21 +2,35 @@ package org.amoseman.audiosynth.ui;
 
 import java.awt.*;
 import javax.swing.*;
+import org.amoseman.audiosynth.device.Device;
+import org.amoseman.audiosynth.ui.device.AdditiveSynthDeviceCard;
 
 public class DeviceListPanel extends JPanel {
+
     public DeviceListPanel() {
         setBorder(BorderFactory.createTitledBorder("Devices"));
+        setPreferredSize(new Dimension(600, 140));
+        setMinimumSize(new Dimension(600, 140));
+        setLayout(new BorderLayout(5, 5));
 
-        setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
-        JScrollPane scrollPane = new JScrollPane();
-//        scrollPane.setViewportView(this);
-        scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-        scrollPane.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        final JPanel wrapperPanel = new JPanel();
+        wrapperPanel.setLayout(new BoxLayout(wrapperPanel, BoxLayout.X_AXIS));
 
+        final JScrollPane scrollPane = new JScrollPane(wrapperPanel,
+                                                       ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER,
+                                                       ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setBorder(null);
         add(scrollPane, BorderLayout.CENTER);
+
+        wrapperPanel.add(new AdditiveSynthDeviceCard());
+        wrapperPanel.add(new AdditiveSynthDeviceCard());
+        wrapperPanel.add(new AdditiveSynthDeviceCard());
+
     }
 
-    public void addItem() {
-
+    public void addItem(Device device) {
+//        switch (device) {
+//            case LowPassFilter l -> scrollPane.add(l.getClass().newInstance());
+//        }
     }
 }

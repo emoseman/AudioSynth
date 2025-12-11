@@ -8,6 +8,8 @@ public class ControlPanel
 
     public ControlPanel() {
         setBorder(BorderFactory.createTitledBorder("Controls"));
+        setMaximumSize(new Dimension(800, 200));
+        setPreferredSize(new Dimension(800, 200));
 
         // Use GridLayout
         setLayout(new GridBagLayout());
@@ -21,17 +23,24 @@ public class ControlPanel
         gbc.gridheight = 2;
 
         // Device Selector
-        String[] labels = { "Button 1", "Button 2", "Button 3", "Button 4" };
+        String[] labels = { "Additive Synth", "Low Pass Filter", "Reverb", "Sequencer" };
         JComboBox<String> deviceOptions = new JComboBox<>(labels);
         add(deviceOptions, gbc);
 
         // Add button
         gbc.gridy = 0;
         gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.fill = GridBagConstraints.BOTH;
         JButton addButton = new JButton("Add Device");
-        add(addButton, gbc);
+        // Create a new device based on selection
+        addButton.addActionListener(event -> {
+            String selectedDevice = (String) deviceOptions.getSelectedItem();
+            System.out.println("Adding device: " + selectedDevice);
 
+            // Logic to add the selected device to the audio engine would go here
+
+        });
+        add(addButton, gbc);
 
     }
 }
