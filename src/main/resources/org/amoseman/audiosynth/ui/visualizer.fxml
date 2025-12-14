@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane fx:id="visualizerRoot"
+           prefHeight="300.0"
+           prefWidth="1280.0"
+           styleClass="visualizer-pane"
+           xmlns="http://javafx.com/javafx/23"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.amoseman.audiosynth.ui.ctrl.VisualizerController">
+    <children>
+        <Canvas fx:id="waveformCanvas" height="300.0" width="1280.0" />
+        <Label text="Visualizer" styleClass="visualizer-label" StackPane.alignment="TOP_LEFT" />
+    </children>
+</StackPane>

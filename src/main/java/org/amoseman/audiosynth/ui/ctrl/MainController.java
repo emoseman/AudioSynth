@@ -2,20 +2,29 @@ package org.amoseman.audiosynth.ui.ctrl;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.amoseman.audiosynth.AudioEngine;
 
 public class MainController {
 
     @FXML
-    private Label statusLabel;
+    private Button removeButton;
 
     @FXML
     private ComboBox<String> deviceCombo;
@@ -27,8 +36,13 @@ public class MainController {
     private ScrollPane deviceScrollPane;
 
     @FXML
+    private AnchorPane visualizerHost;
+
+    private final Set<Node> selectedCards = new LinkedHashSet<>();
+    private VisualizerController visualizerController;
+
+    @FXML
     private void initialize() {
-        statusLabel.setText("JavaFX FXML skeleton ready.");
         deviceCombo.getItems().setAll(
                 "Additive Synth",
                 "Distortion",
@@ -47,6 +61,10 @@ public class MainController {
             deviceContainer.maxWidthProperty()
                            .bind(deviceScrollPane.widthProperty().subtract(24));
         }
+
+        loadVisualizer();
+        wireVisualizer();
+        updateRemoveButtonState();
     }
 
     @FXML
@@ -70,9 +88,23 @@ public class MainController {
     }
 
     @FXML
+    private void onRemoveDevice() {
+        if (selectedCards.isEmpty()) {
+            if (removeButton != null) {
+                removeButton.setText("Remove Device");
+            }
+            return;
+        }
+
+        List<Node> cardsToRemove = new ArrayList<>(selectedCards);
+        clearSelection();
+        deviceContainer.getChildren().removeAll(cardsToRemove);
+    }
+
+    @FXML
     private void onExit() {
         // Close the window that owns this controller
-        Stage stage = (Stage) statusLabel.getScene().getWindow();
+        Stage stage = (Stage) removeButton.getScene().getWindow();
         stage.close();
     }
 
@@ -82,6 +114,7 @@ public class MainController {
         DeviceCardController controller = loader.getController();
         controller.setTitle(title);
         controller.setContent(controls);
+        attachSelectionHandling(root);
         return root;
     }
 
@@ -102,12 +135,90 @@ public class MainController {
         return loader.load();
     }
 
+    private void attachSelectionHandling(Parent card) {
+        card.setOnMouseClicked(event -> {
+            if (event.getButton() != MouseButton.PRIMARY) {
+                return;
+            }
+            event.consume();
+            if (event.isShiftDown()) {
+                toggleCardSelection(card);
+            } else {
+                clearSelection();
+                selectCard(card);
+            }
+        });
+    }
+
+    private void toggleCardSelection(Node card) {
+        if (selectedCards.contains(card)) {
+            deselectCard(card);
+        } else {
+            selectCard(card);
+        }
+    }
+
+    private void selectCard(Node card) {
+        selectedCards.add(card);
+        if (!card.getStyleClass().contains("card-selected")) {
+            card.getStyleClass().add("card-selected");
+        }
+        updateRemoveButtonState();
+    }
+
+    private void deselectCard(Node card) {
+        selectedCards.remove(card);
+        card.getStyleClass().remove("card-selected");
+        updateRemoveButtonState();
+    }
+
+    private void clearSelection() {
+        selectedCards.forEach(node -> node.getStyleClass().remove("card-selected"));
+        selectedCards.clear();
+        updateRemoveButtonState();
+    }
+
+    private void updateRemoveButtonState() {
+        if (removeButton != null) {
+            removeButton.setDisable(selectedCards.isEmpty());
+        }
+    }
+
+    private void loadVisualizer() {
+        if (visualizerHost == null) {
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/amoseman/audiosynth/ui/visualizer.fxml"));
+            Parent visualizer = loader.load();
+            visualizerController = loader.getController();
+            visualizerHost.getChildren().setAll(visualizer);
+            AnchorPane.setTopAnchor(visualizer, 0.0);
+            AnchorPane.setBottomAnchor(visualizer, 0.0);
+            AnchorPane.setLeftAnchor(visualizer, 0.0);
+            AnchorPane.setRightAnchor(visualizer, 0.0);
+        } catch (IOException e) {
+            showError("Unable to load visualizer.", e);
+        }
+    }
+
+    private void wireVisualizer() {
+        if (visualizerController == null) {
+            return;
+        }
+        try {
+            AudioEngine.getInstance().setAudioProcessorListener(visualizerController::onFull);
+        } catch (Exception e) {
+            // Fallback to demo mode; no UI status label present
+            e.printStackTrace();
+        }
+    }
+
     private void showError(String message) {
         showError(message, null);
     }
 
     private void showError(String message, Throwable t) {
-        statusLabel.setText(message);
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error");
         alert.setHeaderText(message);

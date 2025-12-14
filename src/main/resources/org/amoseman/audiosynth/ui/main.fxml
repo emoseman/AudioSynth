@@ -11,15 +11,14 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 
-<BorderPane minHeight="1100.0" minWidth="1280.0" prefHeight="1100.0" prefWidth="1280.0" style="-fx-background-color: linear-gradient(to bottom, #14171c, #1e2330); -fx-text-fill: #eef3ff;" stylesheets="@app.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.amoseman.audiosynth.ui.ctrl.MainController">
+<BorderPane minHeight="1100.0" minWidth="1280.0" prefHeight="1100.0" prefWidth="1280.0" style="-fx-background-color: linear-gradient(to bottom, #14171c, #1e2330); -fx-text-fill: #eef3ff;" stylesheets="@app.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.amoseman.audiosynth.ui.ctrl.MainController">
     <top>
         <AnchorPane id="Controls" maxHeight="150.0" minHeight="150.0" prefHeight="150.0" BorderPane.alignment="CENTER">
             <children>
                 <HBox />
                 <Button fx:id="addButton" layoutX="36.0" layoutY="27.0" maxWidth="125.0" minWidth="125.0" mnemonicParsing="false" onAction="#onAddDevice" prefWidth="125.0" styleClass="cta-btn" text="Add Device" />
-                <Button layoutX="36.0" layoutY="62.0" maxWidth="125.0" minWidth="125.0" mnemonicParsing="false" prefWidth="125.0" styleClass="ghost-btn" text="Remove Device" />
+                <Button fx:id="removeButton" layoutX="36.0" layoutY="62.0" maxWidth="125.0" minWidth="125.0" mnemonicParsing="false" onAction="#onRemoveDevice" prefWidth="125.0" styleClass="ghost-btn" text="Remove Device" />
                 <ComboBox fx:id="deviceCombo" layoutX="192.0" layoutY="27.0" prefWidth="180.0" />
-                <Label fx:id="statusLabel" layoutX="370.0" layoutY="30.0" styleClass="status-label" text="Loading..." />
             </children>
             <styleClass>
                 <String fx:value="control-bar" />
@@ -29,9 +28,9 @@
     <center>
         <AnchorPane id="Devices" prefHeight="600.0" prefWidth="1220.0" BorderPane.alignment="CENTER">
             <children>
-                <ScrollPane fx:id="deviceScrollPane" fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" styleClass="device-scroll" vbarPolicy="AS_NEEDED" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                <ScrollPane fx:id="deviceScrollPane" fitToHeight="false" fitToWidth="true" hbarPolicy="AS_NEEDED" styleClass="device-scroll" vbarPolicy="AS_NEEDED" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <content>
-                        <FlowPane fx:id="deviceContainer" hgap="12.0" minHeight="1080.0" orientation="HORIZONTAL" prefWrapLength="0.0" vgap="12.0">
+                        <FlowPane fx:id="deviceContainer" hgap="12.0" minHeight="650.0" orientation="HORIZONTAL" prefWrapLength="0.0" vgap="12.0">
                             <styleClass>
                                 <String fx:value="device-grid" />
                             </styleClass>
@@ -45,6 +44,6 @@
         </AnchorPane>
     </center>
     <bottom>
-        <AnchorPane id="Visualizer" maxHeight="300.0" minHeight="280.0" prefHeight="300.0" BorderPane.alignment="CENTER" />
+        <AnchorPane id="Visualizer" fx:id="visualizerHost" maxHeight="300.0" minHeight="280.0" prefHeight="300.0" BorderPane.alignment="CENTER" />
     </bottom>
 </BorderPane>

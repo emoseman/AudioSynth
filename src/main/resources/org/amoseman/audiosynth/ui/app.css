@@ -14,6 +14,12 @@
   -fx-padding: 6;
 }
 
+.card.card-selected {
+  -fx-border-color: #9ad0ff;
+  -fx-effect: dropshadow(two-pass-box, rgba(154, 208, 255, 0.35), 14, 0.18, 0, 8);
+  -fx-background-color: #232a3a;
+}
+
 /* Typography */
 .header-text {
   -fx-text-fill: #eef3ff;
@@ -128,6 +134,25 @@
   -fx-border-radius: 8;
 }
 
+.control-bar .combo-box .list-cell,
+.control-bar .combo-box .text {
+  -fx-text-fill: #e9eef7;
+}
+
+.combo-box-popup .list-view {
+  -fx-background-color: #252b3a;
+}
+
+.combo-box-popup .list-view .list-cell {
+  -fx-text-fill: #e9eef7;
+  -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view .list-cell:hover,
+.combo-box-popup .list-view .list-cell:focused {
+  -fx-background-color: #2f3648;
+}
+
 .control-bar .label {
   -fx-text-fill: #9aa6bb;
 }
@@ -150,4 +175,23 @@
   -fx-border-color: #2f3a4f;
   -fx-border-width: 1;
   -fx-padding: 16;
+}
+
+/* Visualizer */
+.visualizer-pane {
+  -fx-background-color: linear-gradient(to bottom, #121622, #0c1018);
+  -fx-border-color: #2f3a4f;
+  -fx-border-width: 1 0 0 0;
+  -fx-padding: 12;
+}
+
+.visualizer-label {
+  -fx-background-color: rgba(20, 26, 36, 0.8);
+  -fx-text-fill: #9ad0ff;
+  -fx-font-weight: bold;
+  -fx-padding: 6 10;
+  -fx-background-radius: 8;
+  -fx-border-color: #4f7cff;
+  -fx-border-radius: 8;
+  -fx-border-width: 1;
 }
