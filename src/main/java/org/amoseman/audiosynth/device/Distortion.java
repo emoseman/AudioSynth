@@ -1,11 +1,11 @@
-package org.amoseman.audiosynth.device.devices;
+package org.amoseman.audiosynth.device;
 
+import org.amoseman.audiosynth.Functions;
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
-import org.amoseman.audiosynth.device.Device;
-import org.amoseman.audiosynth.Functions;
 
-public class Distortion extends Mixer {
+public class Distortion
+    extends Mixer {
     private final double amplitude;
     private final double beta;
 
@@ -16,6 +16,11 @@ public class Distortion extends Mixer {
 
     public static Distortion create(double amplitude, double beta) {
         return new Distortion(amplitude, beta);
+    }
+
+    @Override
+    public String getName() {
+        return "Distortion";
     }
 
     @Override

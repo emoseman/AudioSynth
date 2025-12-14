@@ -1,17 +1,21 @@
 package org.amoseman.audiosynth;
 
+import org.amoseman.audiosynth.device.Device;
+import org.amoseman.audiosynth.utils.TimingMonitor;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import static java.util.concurrent.TimeUnit.MICROSECONDS;
-import org.amoseman.audiosynth.device.Device;
+import java.util.concurrent.TimeUnit;
 
 public class AudioEngine {
-    private final ProcessingFormat format = new ProcessingFormat(48000, 96 * 2, 2);//96, 2);
+
+    private static final int SAMPLE_RATE = 48_000;
+    private static final int FIXED_RATE_NANOS = Math.round((float)1_000_000_000 / (float)SAMPLE_RATE);
+
+    private final ProcessingFormat format = new ProcessingFormat(SAMPLE_RATE, 96 * 2, 2);//96, 2);
     private final AudioProcessor processor = new AudioProcessor(format);
 
-    private static final ScheduledExecutorService THREAD_POOL = Executors.newSingleThreadScheduledExecutor();
+    private final TimingMonitor timingMonitor = new TimingMonitor(10, TimeUnit.SECONDS, 5);
 
     private double beatsPerMinute;
     private double beatsPerSecond;
@@ -34,15 +38,36 @@ public class AudioEngine {
         return INSTANCE;
     }
 
+    /**
+     * Start the processing thread with a fixed rate equal to the sampling rate
+     */
     public void start() {
-        // Not sure if this is the best way to schedule the audio processing and
-        // visualization updates, but this will help make the UI more responsive.
-        THREAD_POOL.scheduleAtFixedRate(() -> {
-            for (Device device : devices) {
-                step(device.process(timeData()));
+        Thread worker = new Thread(() -> {
+            long next = System.nanoTime();
+            while (true) {
+                long now = System.nanoTime();
+                long waitNanos = next - now;
+                if (waitNanos > 0) {
+                    Thread.onSpinWait();
+                    continue;
+                }
+
+                long execStart = timingMonitor.onRunStart();
+                for (Device device : devices) {
+                    step(device.process(timeData()));
+                }
+                audioEngineListeners.forEach(AudioEngineListener::update);
+                timingMonitor.onRunEnd(execStart);
+
+                // schedule next tick; if we fell behind, catch up from current time
+                next += FIXED_RATE_NANOS;
+                if (next < System.nanoTime() - FIXED_RATE_NANOS) {
+                    next = System.nanoTime() + FIXED_RATE_NANOS;
+                }
             }
-            audioEngineListeners.forEach(AudioEngineListener::update);
-        }, 1000, 50, MICROSECONDS);
+        }, "audio-engine-loop");
+        worker.setDaemon(true);
+        worker.start();
     }
 
     public void addDevice(Device device) {

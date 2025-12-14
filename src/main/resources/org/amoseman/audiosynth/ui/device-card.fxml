@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+
+<BorderPane maxHeight="200.0" maxWidth="200.0" minHeight="200.0" minWidth="200.0" prefHeight="200.0" prefWidth="200.0"
+            style="-fx-background-color: #1e2330; -fx-background-radius: 12; -fx-border-color: #4f7cff; -fx-border-width: 1; -fx-border-radius: 12;"
+            styleClass="card"
+            stylesheets="@app.css"
+            fx:controller="org.amoseman.audiosynth.ui.ctrl.DeviceCardController"
+            xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <Label fx:id="titleLabel" maxWidth="1.7976931348623157E308" styleClass="cta-label" text="Device Name" BorderPane.alignment="CENTER" />
+   </top>
+   <center>
+      <Pane fx:id="controlsContainer" prefHeight="200.0" prefWidth="200.0" styleClass="cta-device-controls" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets top="5.0" />
+         </BorderPane.margin>
+      </Pane>
+   </center>
+</BorderPane>

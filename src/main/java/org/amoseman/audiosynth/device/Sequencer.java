@@ -1,14 +1,14 @@
-package org.amoseman.audiosynth.device.devices;
+package org.amoseman.audiosynth.device;
 
 import org.amoseman.audiosynth.NoteData;
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
-import org.amoseman.audiosynth.device.Device;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Sequencer extends Mixer {
+public class Sequencer
+    extends Mixer {
     private final List<NoteData[]> noteSequence;
 
     private Sequencer() {
@@ -19,11 +19,16 @@ public class Sequencer extends Mixer {
         return new Sequencer();
     }
 
-    public Sequencer addNotes(NoteData... notes) {
-        noteSequence.add(notes);
-        return this;
+    @Override
+    public String getName() {
+        return "Sequencer";
     }
 
+    @Override
+    public Sequencer setNotes(NoteData... notes) {
+        super.setNotes(notes);
+        return this;
+    }
 
     @Override
     public Sequencer connectDevice(double amplitude, Device device) {
@@ -31,9 +36,8 @@ public class Sequencer extends Mixer {
         return this;
     }
 
-    @Override
-    public Sequencer setNotes(NoteData... notes) {
-        super.setNotes(notes);
+    public Sequencer addNotes(NoteData... notes) {
+        noteSequence.add(notes);
         return this;
     }
 

@@ -1,10 +1,10 @@
-package org.amoseman.audiosynth.device.devices;
+package org.amoseman.audiosynth.device;
 
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
-import org.amoseman.audiosynth.device.Device;
 
-public class Mixer extends Device {
+public abstract class Mixer
+    extends Device {
     @Override
     public StereoSignal process(TimeData timeData) {
         return sumDeviceSignals(timeData);

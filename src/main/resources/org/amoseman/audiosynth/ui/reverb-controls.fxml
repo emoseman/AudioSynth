@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+
+<GridPane maxHeight="151.0" maxWidth="186.0" minHeight="151.0" minWidth="186.0" prefHeight="151.0" prefWidth="186.0" styleClass="cta-device-controls" stylesheets="@app.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.amoseman.audiosynth.ui.ctrl.ReverbControlsController">
+  <columnConstraints>
+    <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <StackPane fx:id="delayLengthCell" onMouseClicked="#onDelayLengthClick" style="-fx-cursor: hand;">
+         <children>
+            <Label text="Delay Length" />
+         </children>
+      </StackPane>
+      <Label fx:id="delayLengthValue" text="50 ms" GridPane.columnIndex="1" />
+      <StackPane fx:id="delayCountCell" onMouseClicked="#onDelayCountClick" style="-fx-cursor: hand;" GridPane.rowIndex="1">
+         <children>
+            <Label text="Delay Count" />
+         </children>
+      </StackPane>
+      <Label fx:id="delayCountValue" text="4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <StackPane fx:id="delayPercentCell" onMouseClicked="#onDelayPercentClick" style="-fx-cursor: hand;" GridPane.rowIndex="2">
+         <children>
+            <Label text="Delay Percentage" />
+         </children>
+      </StackPane>
+      <Label fx:id="delayPercentValue" text="30%" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+   </children>
+</GridPane>

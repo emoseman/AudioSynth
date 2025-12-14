@@ -1,15 +1,15 @@
-package org.amoseman.audiosynth.device.devices;
+package org.amoseman.audiosynth.device;
 
 import org.amoseman.audiosynth.NoteData;
-import org.amoseman.audiosynth.oscillators.Oscillator;
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
-import org.amoseman.audiosynth.device.Device;
+import org.amoseman.audiosynth.oscillators.Oscillator;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class AdditiveSynth extends Mixer {
+public class AdditiveSynth
+    extends Mixer {
     private final List<Oscillator> oscillators;
     private final List<Double> pitches;
     private final List<Double> amplitudes;
@@ -28,18 +28,27 @@ public class AdditiveSynth extends Mixer {
         return new AdditiveSynth();
     }
 
-    public AdditiveSynth addOscillator(Oscillator oscillator, double pitch, double amplitude, double panning, double randomization) {
+    @Override
+    public String getName() {
+        return "Additive Synth";
+    }
+
+    @Override
+    public Device connectDevice(double amplitude, Device device) {
+        throw new RuntimeException("Can not connect device to AdditiveSynth as it should be a leaf node on the tree.");
+    }
+
+    public AdditiveSynth addOscillator(Oscillator oscillator,
+                                       double pitch,
+                                       double amplitude,
+                                       double panning,
+                                       double randomization) {
         oscillators.add(oscillator);
         pitches.add(pitch);
         amplitudes.add(amplitude);
         pannings.add(panning);
         phaseRandomization.add(randomization * Math.random() * Math.PI * 2);
         return this;
-    }
-
-    @Override
-    public Device connectDevice(double amplitude, Device device) {
-        throw new RuntimeException("Can not connect device to AdditiveSynth as it should be a leaf node on the tree.");
     }
 
     @Override

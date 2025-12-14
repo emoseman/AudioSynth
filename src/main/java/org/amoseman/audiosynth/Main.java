@@ -1,10 +1,9 @@
 package org.amoseman.audiosynth;
 
-import javax.swing.*;
-import org.amoseman.audiosynth.ui.AudioSynthUI;
+import org.amoseman.audiosynth.ui.AudioSynthApp;
 
 public class Main {
     public static void main(String... args) {
-        SwingUtilities.invokeLater(AudioSynthUI::new);
+        AudioSynthApp.main(args);
     }
 }

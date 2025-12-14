@@ -1,15 +1,15 @@
-package org.amoseman.audiosynth.device.devices;
+package org.amoseman.audiosynth.device;
 
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
-import org.amoseman.audiosynth.device.Device;
 
-public class Reverb extends Mixer {
+public class Reverb
+    extends Mixer {
+    private int position;
     private final int bufferSize;
     private final int delayCount;
     private final int delayOffset;
     private final StereoSignal[][] delayLines;
-    private int position;
 
     public Reverb(int delayLength, int delayCount, double delayPercentage) {
         this.bufferSize = delayLength;
@@ -21,6 +21,11 @@ public class Reverb extends Mixer {
 
     public static Reverb create(int delayLength, int delayCount, double delayPercentage) {
         return new Reverb(delayLength, delayCount, delayPercentage);
+    }
+
+    @Override
+    public String getName() {
+        return "Reverb";
     }
 
     @Override

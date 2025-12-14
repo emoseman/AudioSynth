@@ -1,13 +1,13 @@
-package org.amoseman.audiosynth.device.devices;
+package org.amoseman.audiosynth.device;
 
 import org.amoseman.audiosynth.StereoSignal;
 import org.amoseman.audiosynth.TimeData;
-import org.amoseman.audiosynth.device.Device;
 
-public class LowPassFilter extends Mixer {
+public class LowPassFilter
+    extends Mixer {
+    private StereoSignal previous;
     private final double cutoff;
     private final double rc;
-    private StereoSignal previous;
 
     public LowPassFilter(double cutoff) {
         this.cutoff = cutoff;
@@ -17,6 +17,11 @@ public class LowPassFilter extends Mixer {
 
     public static LowPassFilter create(double cutoff) {
         return new LowPassFilter(cutoff);
+    }
+
+    @Override
+    public String getName() {
+        return "LowPassFilter";
     }
 
     @Override

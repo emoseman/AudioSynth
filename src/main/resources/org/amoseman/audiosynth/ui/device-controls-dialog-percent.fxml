@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12" style="-fx-background-color: #1e2330; -fx-padding: 14; -fx-background-radius: 8;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.amoseman.audiosynth.ui.ctrl.DeviceControlsDialogController">
+    <children>
+        <VBox spacing="4">
+            <children>
+                <Label style="-fx-text-fill: #eef3ff; -fx-font-size: 16; -fx-font-weight: bold;" text="Set Value" />
+                <Label style="-fx-text-fill: #9aa6bb; -fx-font-size: 12;" text="Adjust the percentage for this device setting." />
+            </children>
+        </VBox>
+
+        <VBox spacing="6">
+            <children>
+                <Label style="-fx-text-fill: #eef3ff; -fx-font-size: 13;" text="Value (%)" />
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <children>
+                        <Slider fx:id="percentSlider" blockIncrement="1" majorTickUnit="25" max="100" min="0" minorTickCount="4" showTickLabels="true" showTickMarks="true" style="-fx-pref-width: 240;" value="50" />
+                        <Label fx:id="percentValueLabel" minWidth="60" style="-fx-text-fill: #eef3ff; -fx-font-size: 13; -fx-font-weight: bold; -fx-alignment: CENTER;" text="50%" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <Separator />
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <children>
+                <Button onAction="#onCancel" style="-fx-background-color: #2a3142; -fx-text-fill: #eef3ff; -fx-background-radius: 6;" text="Cancel" />
+                <Button onAction="#onSave" style="-fx-background-color: linear-gradient(to right, #4f7cff, #7a5cff); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6;" text="Save" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

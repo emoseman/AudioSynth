@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+
+<GridPane maxHeight="151.0" maxWidth="186.0" minHeight="151.0" minWidth="186.0" prefHeight="151.0" prefWidth="186.0" styleClass="cta-device-controls" stylesheets="@app.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.amoseman.audiosynth.ui.ctrl.SequencerControlsController">
+  <columnConstraints>
+    <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+    <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <StackPane fx:id="stepsCell" onMouseClicked="#onStepsClick" style="-fx-cursor: hand;">
+         <children>
+            <Label text="Steps" />
+         </children>
+      </StackPane>
+      <Label fx:id="stepsValue" text="16" GridPane.columnIndex="1" />
+
+      <StackPane fx:id="tempoCell" onMouseClicked="#onTempoClick" style="-fx-cursor: hand;" GridPane.rowIndex="1">
+         <children>
+            <Label text="Tempo" />
+         </children>
+      </StackPane>
+      <Label fx:id="tempoValue" text="120" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+      <StackPane fx:id="swingCell" onMouseClicked="#onSwingClick" style="-fx-cursor: hand;" GridPane.rowIndex="2">
+         <children>
+            <Label text="Swing" />
+         </children>
+      </StackPane>
+      <Label fx:id="swingValue" text="0%" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+   </children>
+</GridPane>
